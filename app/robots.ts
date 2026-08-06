@@ -40,11 +40,19 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: DISALLOWED,
       },
-      // General crawlers (default)
+      // Slurp (Yahoo)
+      {
+        userAgent: "Slurp",
+        allow: "/",
+        disallow: DISALLOWED,
+      },
+      // General crawlers (default). crawlDelay is a polite nicety for
+      // crawlers that honor it (Bing/Slurp); Googlebot ignores it.
       {
         userAgent: "*",
         allow: "/",
         disallow: DISALLOWED,
+        crawlDelay: 1,
       },
       // Meta / Facebook / Instagram crawlers (for link previews)
       {
@@ -74,6 +82,43 @@ export default function robots(): MetadataRoute.Robots {
       // DuckDuckBot
       {
         userAgent: "DuckDuckBot",
+        allow: "/",
+        disallow: DISALLOWED,
+      },
+      // AI answer-engine / training crawlers. Same restrictions as the
+      // other bots so private pages never leak to these either.
+      {
+        userAgent: "GPTBot",
+        allow: "/",
+        disallow: DISALLOWED,
+      },
+      {
+        userAgent: "ChatGPT-User",
+        allow: "/",
+        disallow: DISALLOWED,
+      },
+      {
+        userAgent: "Google-Extended",
+        allow: "/",
+        disallow: DISALLOWED,
+      },
+      {
+        userAgent: "ClaudeBot",
+        allow: "/",
+        disallow: DISALLOWED,
+      },
+      {
+        userAgent: "PerplexityBot",
+        allow: "/",
+        disallow: DISALLOWED,
+      },
+      {
+        userAgent: "Applebot-Extended",
+        allow: "/",
+        disallow: DISALLOWED,
+      },
+      {
+        userAgent: "Meta-ExternalAgent",
         allow: "/",
         disallow: DISALLOWED,
       },
